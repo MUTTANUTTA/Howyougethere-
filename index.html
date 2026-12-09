@@ -1,43 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The End</title>
-
-    <style>
-        body {
-            margin: 0;
-            min-height: 180vh;
-            background: #080808;
-            color: white;
-            font-family: Tahoma, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        h1 {
-            font-size: 32px;
-            text-align: center;
-        }
-
-        .secret {
-            position: absolute;
-            top: 175vh;
-            color: transparent;
-            user-select: text;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The End</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #080808; }
+  body {
+    margin: 0; min-height: 220vh; background: #080808; color: #f5f5f5;
+    font-family: Tahoma, Arial, sans-serif;
+    display: flex; justify-content: center; align-items: flex-start;
+  }
+  h1 { position: relative; margin-top: 45vh; padding: 24px; text-align: center; font-size: clamp(22px,4vw,34px); }
+  .secret-copy {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border: 0; padding: 0; margin: 0; background: transparent;
+    color: transparent; opacity: 0; cursor: default; outline: none;
+  }
+  .secret-zone {
+    position: absolute; top: 190vh; right: 50%; transform: translateX(50%);
+    white-space: nowrap; color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  h1 { user-select: text; -webkit-user-select: text; }
+</style>
 </head>
-
 <body>
+  <h1>آفرین! خوب، این پایان خط بود.
+    <button class="secret-copy" type="button" aria-label="کپی پیام مخفی" tabindex="-1"></button>
+  </h1>
 
-    <h1>آفرین! خوب، این پایان خط بود.</h1>
+  <div class="secret-zone" aria-hidden="true">
+    نه، این پایان خط نیست. پاداش خوبی نصیبت می‌شود.
+  </div>
 
-    <div class="secret">
-        نه، این پایان خط نیست. پاداش خوبی نصیبت میشه.
-    </div>
 
+<script>
+(() => {
+  // رشته به‌صورت Base64 ذخیره شده؛ این کار سورس را امن یا غیرقابل‌مشاهده نمی‌کند.
+  const encoded = "MTEwMTEwMDAgMTAxMDAxMTEgMTEwMTEwMDEgMTAwMDAwMDEgMTEwMTEwMDEgMTAwMDAwMDEgMTEwMTEwMDAgMTAxMDExMDEgMTEwMTEwMDAgMTAxMTAwMTEgMDAxMTEwMTAgMTEwMTEwMDAgMTAwMTExMTEgMTEwMTEwMDAgMTAwMTExMTEgMTEwMTEwMDAgMTAxMTEwMDEgMTEwMTEwMDAgMTAxMTAwMTEgMTEwMTEwMDAgMTAxMDEwMTEgMTEwMTEwMDEgMTAwMDAwMTAgMDAxMTAxMDEgMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAxMDEgMDAxMTAxMDEgMDAxMDExMTAgMTEwMTEwMDAgMTAxMDExMTEgMTEwMTEwMDAgMTAxMTAxMDAgMDAxMDExMTAgMTEwMTEwMDEgMTAwMDAxMTEgMTEwMTEwMDAgMTAxMDAxMTAgMTEwMTEwMDEgMTAwMDAxMTAgMTEwMTEwMDEgMTAwMDAwMDEgMTEwMTEwMDAgMTAxMDExMTAgMDAxMDExMTAgMTEwMTEwMDEgMTAwMDAxMDEgMTEwMTEwMDEgMTAwMDAxMTEgMTEwMTEwMDAgMTAxMDExMTEgMTEwMTEwMDEgMTAwMDAxMTAgMTEwMTEwMDAgMTAwMTExMTEgMTEwMTEwMDAgMTAxMDExMDEgMTEwMTEwMDAgMTAxMTEwMDEgMTEwMTEwMDAgMTAxMTAwMDAgMTEwMTEwMDEgMTAwMDAxMDEgMTEwMTEwMDEgMTAwMDAxMTEgMTEwMTEwMDAgMTAxMTAwMTAgMTEwMTEwMDAgMTAwMTExMTEgMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMTAgMDAxMTAxMTAgMDAxMTAwMDEgMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTEwMDEgMTEwMTEwMDAgMTAwMTExMTEgMDAxMTAxMDEgMDAxMTEwMDAgMDAxMTAxMDEgMDAxMTAxMTEgMDAxMTEwMDAgMTEwMTEwMDAgMTAxMTAwMTAgMTEwMTEwMDAgMTAxMDEwMTEgMDAxMTAxMTAgMDAxMTAwMTEgMTEwMTEwMDAgMTAxMDEwMDAgMTEwMTEwMDAgMTAxMDEwMTEgMTEwMTEwMDAgMTAxMDEwMTEgMDAxMTAxMDEgMDAxMTAwMDEgMTEwMTEwMDAgMTAxMTAxMDAgMDAxMTAwMTAgMDAxMTAxMTAgMTEwMTEwMDAgMTAxMDEwMTEgMTEwMTEwMDAgMTAxMDEwMDAgMTEwMTEwMDAgMTAxMDEwMTEgMTEwMTEwMDAgMTAxMTAxMDAgMDAxMTAxMDEgMDAxMTAxMDEgMDAxMTAxMTAgMDAxMDExMDEgMTEwMTEwMDAgMTAxMTAxMDEgMTEwMTEwMDEgMTAwMDAxMTEgMTEwMTEwMDAgMTAxMDExMTEgMDAxMDExMDEgMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMTAgMDAxMTAxMTAgMDAxMTAwMDEgMDAxMTAwMTAgMDAxMTAwMDAgMDAxMTEwMDEgMDAxMDExMDEgMDAxMTAwMDEgMDAxMTAwMTEgMDAxMDExMDEgMDAxMTAwMDAgMDAxMTEwMDAgMDAxMDExMDEgMDAxMTAwMDAgMDAxMTAwMTEgMDAxMDExMDEgMTEwMTEwMDAgMTAxMDExMDEgMTEwMTEwMDEgMTAwMDAwMTAgMTEwMTEwMDAgMTAxMDExMTAgMDAxMDExMTAgMTEwMTEwMDAgMTAxMTAxMDAgMTEwMTEwMDAgMTAxMTAwMDEgMTEwMTEwMDEgMTAwMDAxMTEgMTEwMTEwMDAgMTAxMDEwMDA=";
+  const hiddenBinary = atob(encoded);
+
+  document.querySelector(".secret-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(hiddenBinary);
+    } catch (_) {
+      const field = document.createElement("textarea");
+      field.value = hiddenBinary;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      field.remove();
+    }
+  });
+})();
+</script>
 </body>
 </html>
